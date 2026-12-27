@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hari Prasath | Content Portfolio</title>
+  <meta name="description" content="Hari Prasath is a Content Writer, Content Creator and Script Writer from Coimbatore, Tamil Nadu. Explore scripts, video work and digital content.">
+  <meta property="og:title" content="Hari Prasath | Content Writer & Script Writer">
+  <meta property="og:description" content="I turn research and ideas into clear, engaging content that informs, connects and makes a lasting impression.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/circle.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #1f3b2d;
+      --green-dark: #152a1f;
+      --cream: #f5f0e4;
+      --ink: #171717;
+      --muted: #5d5d56;
+      --orange: #ff5b2e;
+      --yellow: #f7c531;
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3, h4 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; }
+    p { margin: 0 0 16px; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 110px 0; }
+    .eyebrow {
+      font-size: .75rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--orange); font-weight: 700; margin-bottom: 12px; display: block;
+    }
+    .section-title { font-size: clamp(2.2rem, 4.5vw, 3.6rem); margin-bottom: 28px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 26px; border-radius: 999px;
+      font-weight: 600; font-size: .95rem; text-decoration: none;
+      border: 2px solid transparent; cursor: pointer;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-outline-light { border-color: rgba(245, 240, 228, .6); color: var(--cream); }
+    .btn-outline-light:hover { background: var(--cream); color: var(--green); }
+    .btn-dark { background: var(--ink); color: #fff; padding: 10px 18px; font-size: .9rem; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 22px 0; transition: padding .3s ease, background .3s ease;
+    }
+    .site-header.scrolled { background: var(--green-dark); padding: 14px 0; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { color: var(--cream); text-decoration: none; font-weight: 700; letter-spacing: .08em; font-size: 1.05rem; }
+    .logo span { color: var(--orange); margin-right: 6px; }
+    .nav { display: flex; gap: 26px; }
+    .nav a {
+      color: var(--cream); text-decoration: none; font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      opacity: .85; transition: opacity .2s, color .2s;
+    }
+    .nav a:hover, .nav a.active { opacity: 1; color: var(--yellow); }
+    .menu-toggle {
+      display: none; background: none; border: 0; cursor: pointer;
+      width: 32px; height: 24px; flex-direction: column; justify-content: space-between; padding: 0;
+    }
+    .menu-toggle span { display: block; height: 2px; background: var(--cream); border-radius: 2px; }
+
+    /* ---------- Hero ---------- */
+    .hero { background: var(--green); color: #ffffff; padding: 150px 0 90px; min-height: 100vh; display: flex; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .hero h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); }
+    .hero h1 span { color: var(--orange); font-style: italic; }
+    .hero-sub { font-size: 1.2rem; color: var(--yellow); font-weight: 600; margin: 22px 0 10px; }
+    .hero-tagline { max-width: 650px; color: rgba(245, 240, 228, .86); font-size: 1.02rem; line-height: 1.85; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0; }
+
+    /* Home portrait: phone frame + yellow accent are part of profile.png */
+    .hero .container { max-width: 1520px; }
+    .hero-visual {
+      justify-self: center;
+      width: clamp(260px, 26vw, 470px);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* ---------- Ticker ---------- */
+    .ticker { background: var(--ink); color: var(--cream); overflow: hidden; padding: 20px 0; }
+    .ticker-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+    .ticker-set {
+      display: flex; white-space: nowrap; flex-shrink: 0;
+      font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.6rem;
+    }
+    .ticker-set span { padding-right: 28px; }
+    .ticker-set i { color: var(--orange); font-style: normal; margin-right: 28px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- About ---------- */
+    .about { background: var(--cream); }
+    .about .container { max-width: 1520px; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: center; }
+    /* About circle: circle.png fills the circle, black outline around it */
+    .about-photo {
+      width: min(100%, 520px); aspect-ratio: 1; justify-self: center;
+      overflow: hidden; border-radius: 50%;
+      border: 6px solid #000;
+      background: var(--green);
+    }
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 50%;
+    }
+    .about-photo.photo-missing {
+      display: grid; place-items: center; color: #fff; text-align: center;
+    }
+    .about-photo.photo-missing::after {
+      content: "Add your about photo\A assets/circle.png";
+      white-space: pre; font-weight: 600;
+    }
+    .about p { color: #33332f; font-size: 1.02rem; }
+
+    /* ---------- Experience ---------- */
+    .experience { background: #fff; }
+    .timeline { position: relative; max-width: 840px; padding-left: 36px; border-left: 2px solid var(--orange); }
+    .timeline-card {
+      position: relative; background: var(--cream); border-radius: var(--radius);
+      padding: 34px; box-shadow: 0 12px 30px rgba(0,0,0,.06); margin-bottom: 24px;
+    }
+    .timeline-dot {
+      position: absolute; left: -46px; top: 40px; width: 18px; height: 18px;
+      background: var(--yellow); border: 3px solid var(--orange); border-radius: 50%;
+    }
+    .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .tl-head h3 { font-size: 1.6rem; }
+    .tl-duration { background: var(--ink); color: #fff; padding: 4px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
+    .tl-company { color: var(--orange); font-weight: 600; margin: 8px 0 18px; }
+    .timeline-card ul { padding-left: 20px; margin: 0; color: #33332f; }
+    .timeline-card li { margin-bottom: 8px; }
+
+    /* ---------- Education ---------- */
+    .education { background: #fff; }
+    .edu-list { display: grid; gap: 20px; max-width: 840px; }
+    .edu-card {
+      display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+      background: var(--cream); border-radius: var(--radius); padding: 26px 30px;
+    }
+    .edu-year {
+      background: var(--yellow); color: var(--ink); font-weight: 700; font-size: .85rem;
+      padding: 10px 16px; border-radius: 14px; white-space: nowrap;
+    }
+    .edu-card h3 { font-size: 1.35rem; margin-bottom: 4px; }
+    .edu-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    /* ---------- Skills ---------- */
+    .skills { background: var(--cream); }
+    .skills-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(150px,auto)); gap:24px; }
+    .skill-card { background: var(--green); color: #ffffff; border-radius: var(--radius); padding: 30px; min-height: 250px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; text-align:left; }
+    .skill-card h3 { color: var(--yellow); font-size: clamp(1.25rem, 2.2vw, 1.65rem); margin:0 0 20px; }
+    .skill-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .skill-card li { font-size: .95rem; padding-left: 18px; position: relative; }
+    .skill-card li::before { content: "✦"; color: var(--orange); position: absolute; left: 0; font-size: .75rem; top: 3px; }
+
+    /* ---------- Working process ---------- */
+    .process { background: var(--cream); }
+    .process-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+    .step {
+      background: #fff; border-radius: var(--radius); padding: 30px;
+      border-top: 4px solid var(--orange);
+    }
+    .step-num { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--orange); line-height: 1; margin-bottom: 14px; display: block; }
+    .step h3 { font-size: 1.5rem; margin-bottom: 10px; }
+    .step p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+    /* ---------- Portfolio ---------- */
+    .portfolio { background: var(--green); color: #ffffff; }
+    .portfolio .eyebrow { color: var(--yellow); }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+    .filter-btn {
+      background: transparent; color: var(--cream); cursor: pointer;
+      border: 1px solid rgba(245, 240, 228, .4); padding: 10px 20px; border-radius: 999px;
+      font-size: .88rem; font-weight: 500; transition: all .25s ease; font-family: inherit;
+    }
+    .filter-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+    .filter-btn.active { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+    .group-title { color: var(--yellow); font-size: 1.7rem; margin: 52px 0 22px; }
+    .group:first-child .group-title { margin-top: 36px; }
+    #portfolio-grid { transition: opacity .18s ease; }
+    #portfolio-grid.fading { opacity: 0; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--cream); color: var(--ink); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column; border: 0; padding: 0; font-family: inherit; text-align: left;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0,0,0,.25); }
+    .card-media { position: relative; aspect-ratio: 16 / 9; background: #ddd; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; }
+    .doc-thumb { width: 100%; height: 100%; display: grid; place-items: center; font-size: 3rem; background: var(--yellow); }
+    .tag {
+      position: absolute; top: 12px; left: 12px; background: var(--orange); color: #fff;
+      font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .04em;
+    }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-body h4 { font-size: 1.2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-body p { font-size: .92rem; color: var(--muted); margin: 0 0 auto; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-body .btn { align-self: flex-start; margin-top: 12px; }
+
+    .empty {
+      grid-column: 1 / -1; border: 2px dashed rgba(127, 127, 127, .45); border-radius: 20px;
+      padding: 48px 24px; text-align: center; color: inherit; opacity: .8;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact { background: var(--green); color: #ffffff; }
+    .contact .eyebrow { color: var(--yellow); }
+    .contact-intro { color: rgba(245, 240, 228, .85); margin-bottom: 32px; }
+    .info-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+    .info-list strong { color: var(--yellow); display: block; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+    .info-list a { text-decoration: none; border-bottom: 1px solid rgba(245, 240, 228, .4); }
+
+    /* ---------- Footer ---------- */
+    footer { background:var(--ink); color:#fff; padding:60px 0 30px; text-align:center; }
+    .footer-caption { max-width:780px; margin:0 auto; font-family:'DM Serif Display',serif; font-size:clamp(1.5rem,3vw,2.3rem); line-height:1.3; color:#fff; }
+    .copyright { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(245, 240, 228, .15); font-size: .82rem; color: rgba(245, 240, 228, .6); }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid { grid-template-columns:1fr; }
+      .skills-grid { grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,minmax(120px,auto)); }
+      .process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .hero { padding-top: 130px; min-height: auto; }
+      .hero-visual { margin: 20px auto 0; }
+      .menu-toggle { display: flex; }
+      .nav-cta { display: none; }
+      .nav {
+        position: fixed; top: 0; right: 0; height: 100vh; width: min(300px, 80vw);
+        background: var(--green-dark); flex-direction: column; padding: 110px 32px;
+        transform: translateX(100%); transition: transform .35s ease;
+      }
+      .nav.open { transform: none; }
+      .nav a { font-size: .95rem; }
+      .about-photo { width: min(100%, 360px); }
+    }
+
+    @media (max-width: 560px) {
+      .about-photo { width: min(100%, 290px); }
+      .hero-visual { width: min(100%, 320px); }
+      section { padding: 80px 0; }
+      .edu-card { grid-template-columns:1fr; }
+      .process-grid { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo"><span>✦</span>HARI</a>
+
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+
+      <nav id="nav" class="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#education">Academic Background</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#process">Working Process</a>
+        <a href="#portfolio">Featured Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= 1. HERO ================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">Content Writer · Content Creator · Script Writer</span>
+          <h1>Hari Prasath</h1>
+          <p class="hero-sub">Content Writer &amp; Digital Content Creator</p>
+          <p class="hero-tagline">I turn research and ideas into clear, engaging content that connects with the right audience. From educational topics to digital campaigns, I create thoughtful scripts, articles and social media content. My approach combines careful research, simple storytelling and audience-focused writing. I enjoy shaping complex information into content people can easily understand and remember.</p>
+
+          <div class="btn-row">
+            <!-- Clicking My Resume opens assets/resume.pdf in a new tab -->
+            <a href="assets/resume.pdf" class="btn btn-yellow" target="_blank" rel="noopener">My Resume →</a>
+            <a href="#portfolio" class="btn btn-outline-light">Explore My Work →</a>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/profile.png" alt="Hari Prasath portrait" onerror="this.style.display='none';">
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-set">
+          <span>Research</span><i>✦</i><span>Storytelling</span><i>✦</i><span>YouTube Scripts</span><i>✦</i><span>SEO Writing</span><i>✦</i><span>Thumbnails</span><i>✦</i><span>Social Media</span><i>✦</i><span>Voice-Over</span><i>✦</i>
+        </div>
+        <div class="ticker-set">
+          <span>Research</span><i>✦</i><span>Storytelling</span><i>✦</i><span>YouTube Scripts</span><i>✦</i><span>SEO Writing</span><i>✦</i><span>Thumbnails</span><i>✦</i><span>Social Media</span><i>✦</i><span>Voice-Over</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. ABOUT ================= -->
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="assets/circle.png" alt="Hari Prasath creative work profile photograph" onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing');">
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">About Me</span>
+          <h2 class="section-title">A Little About My Creative Journey</h2>
+          <p>I am a Content Writer and Digital Content Creator with six months of professional experience in the Digital Marketing Team at Shree Vari Educational Groups.</p>
+          <p>My experience includes developing digital content, writing YouTube scripts, creating website blogs and articles, conducting content research, developing SEO-friendly content and managing social media publishing activities.</p>
+          <p>I have also contributed to video presentations, voice-over activities, thumbnail creation and social media content development.</p>
+          <p>I enjoy transforming ideas and complex information into clear, engaging and informative content that connects with audiences.</p>
+          <p>My approach combines research, creativity, storytelling and strategic communication.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. ACADEMIC BACKGROUND ================= -->
+    <section id="education" class="education">
+      <div class="container">
+        <span class="eyebrow reveal">Academic Background</span>
+        <h2 class="section-title reveal">Academic Background</h2>
+
+        <div class="edu-list">
+          <div class="edu-card reveal">
+            <span class="edu-year">2025</span>
+            <div>
+              <h3>B.Sc. Artificial Intelligence &amp; Machine Learning</h3>
+              <p>Adithya College of Arts and Science, Coimbatore</p>
+            </div>
+          </div>
+          <div class="edu-card reveal">
+            <span class="edu-year">2020</span>
+            <div>
+              <h3>Secondary School Leaving Certificate (SSLC)</h3>
+              <p>TKS Matriculation Higher Secondary School, Coimbatore</p>
+            </div>
+          </div>
+          <div class="edu-card reveal">
+            <span class="edu-year">2022</span>
+            <div>
+              <h3>Higher Secondary Certificate (HSC)</h3>
+              <p>TKS Matriculation Higher Secondary School, Coimbatore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. SKILLS ================= -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <span class="eyebrow reveal">Skills</span>
+        <h2 class="section-title reveal">Skills & Expertise</h2>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3>Content Writing</h3>
+            <ul>
+              <li>Copywriting</li>
+              <li>Website Blog Writing</li>
+              <li>Article Writing</li>
+              <li>SEO-Friendly Writing</li>
+              <li>Content Editing</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Digital Marketing</h3>
+            <ul>
+              <li>Social Media Management</li>
+              <li>Content Planning</li>
+              <li>Content Scheduling</li>
+              <li>Digital Campaign Support</li>
+              <li>Audience Engagement</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Content Creation</h3>
+            <ul>
+              <li>Social Media Content</li>
+              <li>YouTube Content</li>
+              <li>Thumbnail Creation</li>
+              <li>Video Presentation</li>
+              <li>Voice-Over</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Script Writing</h3>
+            <ul>
+              <li>YouTube Script Writing</li>
+              <li>Short-Form Scripts</li>
+              <li>Long-Form Scripts</li>
+              <li>Video Script Development</li>
+              <li>Storytelling &amp; Hooks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05. EXPERIENCE ================= -->
+    <section id="experience" class="experience">
+      <div class="container">
+        <span class="eyebrow reveal">Experience</span>
+        <h2 class="section-title reveal">Professional Experience</h2>
+
+        <div class="timeline">
+          <article class="timeline-card reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="tl-head">
+              <h3>Content Writer – Digital Marketing Team</h3>
+              <span class="tl-duration">6 Months</span>
+            </div>
+            <p class="tl-company">Shree Vari Educational Groups</p>
+            <ul>
+              <li>Researched educational topics and developed informative content for digital platforms.</li>
+              <li>Created engaging scripts for YouTube videos and short-form social media content.</li>
+              <li>Developed website blogs, articles, social media captions and promotional copy.</li>
+              <li>Wrote SEO-friendly content using relevant keywords and search-focused strategies.</li>
+              <li>Conducted keyword research, topic research and content planning.</li>
+              <li>Participated in video presentations and voice-over activities.</li>
+              <li>Created creative thumbnails and supported video content presentation.</li>
+              <li>Managed social media content activities, post scheduling and publishing.</li>
+              <li>Supported content calendar planning and social media account management.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06. WORKING PROCESS ================= -->
+    <section id="process" class="process">
+      <div class="container">
+        <span class="eyebrow reveal">My Working Process</span>
+        <h2 class="section-title reveal">How I Turn Ideas Into Content</h2>
+
+        <div class="process-grid">
+          <div class="step reveal"><span class="step-num">01</span><h3>Research</h3><p>Understanding the subject, audience and content requirements.</p></div>
+          <div class="step reveal"><span class="step-num">02</span><h3>Planning</h3><p>Developing ideas, identifying keywords and organising content.</p></div>
+          <div class="step reveal"><span class="step-num">03</span><h3>Writing</h3><p>Creating scripts, articles, blogs, captions and promotional content.</p></div>
+          <div class="step reveal"><span class="step-num">04</span><h3>Creative Development</h3><p>Working on thumbnails, presentations and visual content.</p></div>
+          <div class="step reveal"><span class="step-num">05</span><h3>Publishing</h3><p>Scheduling and publishing content across digital platforms.</p></div>
+          <div class="step reveal"><span class="step-num">06</span><h3>Review</h3><p>Reviewing published content and identifying improvements.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07. FEATURED WORK ================= -->
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <span class="eyebrow reveal">Featured Work</span>
+        <h2 class="section-title reveal">Selected Projects & Samples</h2>
+
+        <div class="filters" role="tablist" aria-label="Filter portfolio">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="youtube-video">YouTube Videos</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="youtube-short">YouTube Shorts</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="long-form">Long-Form Scripts</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="short-form">Short-Form Scripts</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="voice-over">Voice-Over</button>
+        </div>
+
+        <div id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 08. CONTACT ================= -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="contact-intro">Open to content writing opportunities, creative projects and meaningful collaborations.</p>
+        <ul class="info-list">
+          <li><strong>Name</strong>Hari Prasath.M</li>
+          <li><strong>Email</strong><a href="mailto:hariprasath10acas@gmail.com">hariprasath10acas@gmail.com</a></li>
+          <li><strong>Phone</strong><a href="tel:+916384654316">+91 63846 54316</a></li>
+          <li><strong>Location</strong>Coimbatore, Tamil Nadu, India</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container footer-center">
+      <p class="footer-caption">“Every idea has a story to tell — I bring it to life through research, creativity and thoughtful content”</p>
+      <p class="copyright">© <span id="year"></span> Hari Prasath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       DATA: edit only this part to add or change your work
+       ========================================================= */
+
+    // Portfolio: YouTube videos/Shorts + Google Docs scripts
+    const youtubeVideos = [
+      { title: "Panimalar Medical College 2026 | MBBS Fees, NEET Cutoff, Seats & Quota Details", desc: "In this video, we cover the complete college profile, MBBS admission details, NEET cutoff, community-wise marks and ranks, seat matrix, fees structure and campus facilities.\n\n📌 In This Video, you will learn:\n\nAbout Panimalar Medical College & Hospital\nLocation, campus and infrastructure\nMBBS course duration and clinical training\nHospital facilities and patient care\nMBBS seats and admission quotas\nGovernment quota and 7.5% reservation details\nManagement, NRI and Christian Minority quota\nRound-wise NEET marks and closing ranks\nMBBS fees and additional facilities\n\n📞 Need MBBS Admission Guidance?\n\nContact our counsellors using the numbers displayed in this video.\n\n📝 Fill out the Google Form in our bio to receive admission guidance from our team.\n\n💬 Have questions about Panimalar Medical College? Comment below!\n\nShare this video with your friends who are planning to study MBBS.\n\n🔔 Subscribe to our channel for more Tamil Nadu Medical College profiles, NEET cutoff updates and counselling guidance.", url: "https://youtu.be/esvXy2gwaj0?si=y6JygV01vyQreVpU", videoId: "esvXy2gwaj0" },
+      { title: "KMCH Institute of Health Sciences and Research, Coimbatore – MBBS College Review 2026", desc: "In this video, we take a detailed look at KMCH Institute of Health Sciences and Research and cover the important details students should know before choosing the college.\n\n📌 In this video, we cover:\n\nKMCH history and establishment\nMBBS course and seat intake\n2026 MBBS seat matrix\nGovernment, Management & NRI Quota seats\n7.5% Government School Quota seats\nMBBS quota-wise fee structure\nHostel fees and other charges\nUG and PG medical programmes\n2025 Government Quota cutoff\n7.5% Government School Quota cutoff\nManagement & NRI Quota closing marks and ranks\nClinical training and hospital exposure\nOverall college overview\n\nKMCH is associated with Kovai Medical Center and Hospital (KMCH), a multi-speciality tertiary care hospital, providing students with opportunities for clinical learning and practical exposure.\n\nIf you are planning for MBBS admission in Tamil Nadu, this video will help you understand the fees, seats, cutoff, ranks and admission options at KMCH.\n\n📞 For admission-related guidance, contact our counsellors through the details shown in the video.\n\n💬 Have questions about KMCH or want us to cover another medical college? Comment below.\n\n🔔 Subscribe to our channel for more Medical College Reviews, NEET Counselling Updates, Cutoff & Admission Information.", url: "https://youtu.be/xNavY1ozLsE?si=_Rpaj0CUvtPtc9ii", videoId: "xNavY1ozLsE" },
+      { title: "Sri Ramachandra Medical College & research institute | MBBS, Fees, Seats & NEET Cutoff 2025", desc: "In this video, we take a simple look at Sri Ramachandra Medical College & Research Institute, Chennai.\n\nWe cover College overview & location,MBBS admission through MCC Deemed Counselling,Clinical exposure & teaching hospital,UG, PG & Super Specialty courses,Hospital facilities & patient exposure,MBBS seat details,NEET UG admission process,2025 closing score & AIR,Previous year cutoff overview\n\nWatch the full video before making your college preference.\n\nSri Ramachandra Medical College, Sri Ramachandra Medical College Chennai, SRIHER, MBBS admission, MBBS deemed university, MCC deemed counselling, NEET UG counselling, Sri Ramachandra MBBS, medical colleges in Chennai, MBBS seats, NEET cutoff, NEET cutoff 2025, deemed medical colleges, medical college admission, Sri Ramachandra Medical Centre", url: "https://youtu.be/WJ8VbJALATQ?si=YoIddgfnImPYkwej", videoId: "WJ8VbJALATQ" },
+      { title: "MCC Round 4 MBBS Vacancy 2026 | Tamil Nadu & Puducherry Deemed Medical Colleges", desc: "Looking for MBBS seats in Tamil Nadu and Puducherry through MCC Round 4 (Stray Vacancy Round) 2026? In this video, we cover the college-wise MBBS seat vacancy list for deemed medical colleges.\n\nDiscover the available seats in each college, understand your options, and stay informed before participating in the counselling process.\n\n📌 Need MBBS Admission Guidance?\n\n📞 Contact our counsellors: 9787355551 | 9787644441\n\n📝 For personalised counselling guidance, fill out the Google Form available in our channel bio. Our team will contact you.\n\n📲 Follow our Instagram page and join our Broadcast Channel for instant MCC counselling updates.\n\n🔔 Subscribe to our YouTube channel for the latest MBBS admission updates, college reviews, cutoff details, fees, and counselling guidance.\n\nShree Vari Education Groups – Your Future, Our Guidance.", url: "https://youtu.be/lM4bViHhMYU?si=i6Svlk_HFYkDBTyE", videoId: "lM4bViHhMYU" },
+      { title: "Tamil Nadu 22 Private Medical Colleges & University | MBBS Fees Structure 2026-27", desc: "In this video, we cover the MBBS 2026-27 fee structure of 22 private medical colleges and universities in Tamil Nadu.\n\nWe compare the approximate Government Quota and Management Quota 1st-year fees, including tuition, hostel, mess and other charges.\n22 Medical Colleges Covered:\n\n1. Christian Medical College, Vellore\n2. Melmaruvathur Adhiparasakthi Institute of Medical Sciences and Research\n3. PSG Institute of Medical Sciences, Coimbatore\n4. Tagore Medical College & Hospital, Chennai\n5. KMCH Institute of Health Sciences and Research, Coimbatore\n6. Karpagam Faculty of Medical Sciences & Research, Coimbatore\n7. Swamy Vivekanandha Medical College Hospital & Research Institute\n8. Trichy SRM Medical College Hospital & Research Centre\n9. Nandha Medical College and Hospital, Erode\n10. Arunai Medical College & Hospital\n11. Sree Mookambika Institute of Medical Sciences\n12. Indira Medical College & Hospitals\n13. Annapoorana Medical College & Hospitals, Salem\n14. Madha Medical College & Hospital, Chennai\n15. PSP Medical College Hospital & Research Institute\n16. Sri Muthukumaran Medical College, Chennai\n17. Velammal Medical College Hospital & Research Institute\n18. Takshashila Medical College\n19. Kanyakumari Medical Mission College & Hospital\n20. Panimalar Medical College Hospital & Research Institute\n21. Dhanalakshmi Srinivasan Medical College and Hospital\n22. Sri Venkateshwara Medical College & Research Institute, Chennai\n\nThe video is useful for NEET students and parents who want to compare MBBS college fees before making their admission decision.\n\nPlease note: The fee figures are indicative and are not official fee quotes. Hostel, mess, room type and other charges may change. Always confirm the latest fee details with the college or counselling authority before paying. \nFor MBBS college selection, fee comparison and counselling guidance, contact Shree Vari Educational Groups.\n\nTamil Nadu MBBS fees 2026, Tamil Nadu medical college fees, 22 private medical colleges Tamil Nadu, MBBS fees 2026-27, private medical college fees, MBBS management quota fees, MBBS government quota fees, NEET 2026, Tamil Nadu NEET counselling, MBBS admission 2026, medical college fee structure, MBBS college fees Tamil Nadu, private medical colleges Tamil Nadu", url: "https://youtu.be/ku2bbSua2Vg?si=7vErwSUm3Er6yRzG", videoId: "ku2bbSua2Vg" },
+      { title: "TN BDS Round 3 2026 | Govt Dental Vacancy & Cutoff Prediction", desc: "In this video, we analyse the Round 3 Government BDS vacancies in Tamil Nadu. There are 59 tentative Govt BDS seats across 3 Government Dental Colleges — Chennai, Pudukkottai and Cuddalore.     \n\nWe also discuss the expected closing rank, vacancy situation and how students can plan their choice filling for Round 3.\nTopics Covered:\nTN BDS Round 3 Vacancy 2026\nGovernment Dental College vacancies\nExpected BDS closing rank\nChennai, Pudukkottai & Cuddalore\nRank-wise prediction\nChoice filling strategy\nImportant Round 3 dates\nThe prediction is based on available vacancy data and previous trends. It is only an estimate and not an official cutoff or seat guarantee.     SVG_TN_BDS_Round3_2026_Governme…\nFor counselling updates and admission guidance, follow Shree Vari Educational Groups.\n\nTN BDS Round 3 2026, TN BDS counselling 2026, Tamil Nadu BDS Round 3, Govt Dental College Tamil Nadu, Govt BDS vacancy 2026, BDS cutoff 2026, BDS rank prediction, BDS Round 3 cutoff, Government Dental College Chennai, Government Dental College Pudukkottai, Government Dental College Cuddalore, TN medical counselling, BDS choice filling 2026, BDS vacancy prediction, NEET BDS counselling 2026", url: "https://youtu.be/-X8YJR0oP-k?si=kBbXn8gQrXwwy9QE", videoId: "-X8YJR0oP-k" },
+    ];
+
+    const youtubeShorts = [
+      { title: "TN Medical  Counselling 5 Choice Locking Mistakes You should Avoid!", desc: "🚨 5 Choice Locking Mistakes to Avoid in TN Medical Counselling 2026!\nBefore you lock your choices, make sure your preference order is correct and avoid these common mistakes. Choose wisely and lock carefully! 🎯\n📌 Need complete TN Medical Counselling guidance? Fill out the Google Form in our bio on Instagram page", url: "https://youtube.com/shorts/WWmFcGv8nk0?si=Adv9MuY5oAhvuCFk", videoId: "WWmFcGv8nk0" },
+      { title: "Confused about which Medical college to choose? 🩺", desc: "Get key details on cut-off, fees, clinical exposure, hostel facilities and more. Comment your college choice and follow us for detailed college videos!", url: "https://youtube.com/shorts/a7rJ3EyO-1g?si=TrSdpPM82f9TdzVr", videoId: "a7rJ3EyO-1g" },
+      { title: "TN MBBS & BDS 2026 🚨 Provisional Allotment List Released! CHECK OUT IN OUR BRODACAST CHANNEL", desc: "Check your allotment now through our Broadcast Channel. 📢\nFollow us for the latest counselling updates! 🔔", url: "https://youtube.com/shorts/ddNV5J2LKDs?si=wxZRNoE6BlAoFgpJ", videoId: "ddNV5J2LKDs" },
+      { title: "TNEA Supplementary Counselling 2026", desc: "Missed TNEA General Counselling or didn’t get a seat? \n\nTNEA Supplementary Counselling 2026 may be your opportunity! \n\n Check eligibility and apply online", url: "https://youtube.com/shorts/cQUWmpAJHkI?si=70UmNaGN-kN7GHLi", videoId: "cQUWmpAJHkI" },
+      { title: "paramedical counselling schedule released", desc: "we shared  Paramedical counselling schedule in broadcast channel  \n\njoin our channel to get that pdf \n\nfollow our page for instant paramedical counselling", url: "https://youtube.com/shorts/B-8cQFhTp9c?si=gF79J0puY9mrlHnB", videoId: "B-8cQFhTp9c" },
+      { title: "Nurses give their care, time, and heart to people they may have never met before. 🤍🩺", desc: "Long shifts, missed meals, and stressful days are part of their life.\nA nurse is not just someone who gives injections and medicines. They provide comfort, emotional support, and care when patients need it the most.\nNursing is not just a job. It is a service from the heart. ✨\nRespect and appreciate every nurse. 👩‍⚕️👨‍⚕️\n\nTag a nurse who deserves to hear this! 🩺❤️", url: "https://youtube.com/shorts/gQ9XyPAQ1M0?si=lxVs9Rj5uRN8Oo97", videoId: "gQ9XyPAQ1M0" },
+      { title: "Applied For Supplementary Counselling?", desc: "Before choice filling, make sure to check the Seat Matrix carefully. Check the available vacant seats in colleges and choose your preferences wisely.\n\nWant the Seat Matrix PDF? Comment “SUPPLEMENTARY” and we’ll share it with you.\n\nIf you have any doubts about the Supplementary Counselling process, fill out the Google Form available in our page bio. Our team will help clear your doubts.\n\nFollow our page for more Supplementary Counselling updates! 📚✨", url: "https://youtube.com/shorts/75m42PBeSbM?si=3u65lvXwQis_z9JV", videoId: "75m42PBeSbM" },
+      { title: "TNEA Supplementary Counselling Schedule", desc: "The complete counselling schedule has been shared on our Broadcast Channel.\n\n Join our channel to get the latest updates.\n\nHave doubts about the counselling process?\n\nFill out the Google Form available in our Instagram bio.\n\nOur expert team will contact you and help clear your doubts", url: "https://youtube.com/shorts/fh1uLZg8aZY?si=RQVf5EkCsVRBE3uC", videoId: "fh1uLZg8aZY" },
+      { title: "B.Pharm Lateral Entry Application Deadline Extended!", desc: "Still haven’t applied for B.Pharm Lateral Entry? You still have time to apply before the extended deadline.\n\nHave doubts during the application process? Fill out the Google Form available through the link in our bio. Our counsellors will guide you through the process.\n\nShare this Reel with your friends who are planning to apply.\nFollow our page for the latest admission and counselling updates.", url: "https://youtube.com/shorts/mhnrJhZbiy8?si=F0w4B__QEWsYys-K", videoId: "mhnrJhZbiy8" },
+      { title: "Paramedical Counselling 2026 – Important Documents", desc: "Before reporting to your allotted college, make sure you carry all the required documents for the admission and joining process.\n\n📄 Want the complete document checklist PDF?\nComment “PDF” below and we’ll share it with you.\n\n📲 Follow us on Instagram, YouTube & Facebook for the latest Paramedical Counselling updates and important announcements.", url: "https://youtube.com/shorts/Stk9_9Sw8GQ?si=4BuKSfGRczVKhSz_", videoId: "Stk9_9Sw8GQ" },
+      { title: "KMCH Medical College — Full Details You Need to Know!", desc: "we uploaded a detailed video about KMCH Institute of Health Sciences and Research medical college,  coimbatore  \n\nif you want that video comment KMCH to get that link \n\nfollow our channel for medical college reviews \n\nKMCH, KMCH Coimbatore, KMCH Medical College, KMCH Institute, KMCH admission 2026, KMCH MBBS, KMCH Medical College Coimbatore, KMCH courses, KMCH college review, KMCH campus, KMCH infrastructure, medical colleges in Coimbatore, medical colleges in Tamil Nadu, MBBS admission 2026, medical college admission", url: "https://youtube.com/shorts/2XxMrWXChJ0?si=Qa90URpwB9K8gb1b", videoId: "2XxMrWXChJ0" },
+      { title: "Panimalar Medical College & Hospital – Chennai", desc: "We’ve covered the important details in our detailed YouTube video, including:\n\n• MBBS seat intake\n• Previous year closing cutoff & rank\n• Fee structure\n• College overview & other important details\n\nWant the full YouTube video link?\nComment “PANIMALAR” below and we’ll share it with you.\n\nFor more Medical College Reviews, MBBS Counselling Updates, Cutoffs & Admission Guidance , follow our page", url: "https://youtube.com/shorts/Bdm8jAm4e3k?si=KalFOXwj-4bkoLtL", videoId: "Bdm8jAm4e3k" },
+      { title: "Paramedical Counselling Round 3 is here! 🎓", desc: "Planning to choose B.Sc Medical Laboratory Technology (B.Sc MLT)?\n\nWe have a B.Sc MLT Choice List PDF ready to help you with your choice filling.\n\nComment “MLT” below, and we’ll share the PDF with you.\n\nSave this post and share it with your friends who are attending Round 3 counselling!", url: "https://youtube.com/shorts/B0LJ4xTjOVs?si=1knG66J8MuFM1YeU", videoId: "B0LJ4xTjOVs" },
+      { title: "Tamil Nadu MBBS/BDS Round 3 Counselling 2026", desc: "we have shared the Tamil Nadu MBBS/BDS Round 3 Counselling Schedule and important counselling details.\n\nHave doubts about the counselling process? 📞\nCall the counsellor numbers shown on screen for guidance.\n\nNeed individual counselling guidance?\nFill out the Google Form available in our Instagram bio. Our team will contact you and assist you with the counselling process.\n\nFollow our page for the latest Tamil Nadu MBBS/BDS counselling updates.", url: "https://youtube.com/shorts/i7LBXoNyKrg?si=FsSjdxWx3QHlmGsM", videoId: "i7LBXoNyKrg" },
+      { title: "Paramedical PG Round 1 Counselling Schedule", desc: "Registration and payment are open from October 6, 10 AM, to October 8, 5 PM.\n\n📌 Final Allotment Result: October 10\n📌 provisional Allotment Order Download: October 11 to October 14, afternoon 3 PM\n📌 Reporting: On or before October 14, evening PM\n\nIf you have any doubts about the counselling process, call the counsellors using the numbers shown on the screen.\n\nFor individual guidance, fill out the Google Form available in our bio. Our team will contact you and guide you through the process.\n\nFollow our page for more paramedical counselling updates", url: "https://youtube.com/shorts/J1CfXnzabdQ?si=Mgldg7cP6wUj3w4T", videoId: "J1CfXnzabdQ" },
+      { title: "🎓 MCC Round 4 – Can You Still Get an MBBS Seat?", desc: "Not allotted a seat until Round 3? Don’t lose hope!\n\nThere are still 1000+ MBBS seats vacant across 21 Deemed Medical Colleges in Tamil Nadu & Puducherry.\n\nWe’ve uploaded a detailed YouTube video covering the college-wise vacant seat details for MCC Round 4.\n\n📲 Want the video link?\nFollow our page and comment “SEAT” — we’ll share the link with you!", url: "https://youtube.com/shorts/PkpfM42bGZQ?si=-JvMmO1_zkuouVSO", videoId: "PkpfM42bGZQ" },
+      { title: "Tamil Nadu MBBS/BDS Round 3 Choice Locking ends today", desc: "The choice-locking process closes Today at 5 PM . If you haven't completed your choice locking yet, make sure to finish it before the deadline.\n\n🤝 Have any doubts or confusion about the choice-locking process? Call our counsellors using the contact numbers shown on the screen. They will help clarify your doubts.\n\n📲 Follow our page for the latest MBBS/BDS counselling updates!", url: "https://youtube.com/shorts/DsfS606ZrsE?si=c1uvcU0n-BNTWUqN", videoId: "DsfS606ZrsE" },
+    ];
+
+    const longFormScripts = [
+      { title: "Tagore Medical college", desc: "", url: "https://docs.google.com/document/d/1dIqTwIEfcpVrogzzDg2ahtfuuCAq0ZR1B8Ps1AaGil0/edit?usp=sharing", icon: "📝" },
+      { title: "swamy vivekandha medical college", desc: "", url: "https://docs.google.com/document/d/10RhoJiGSjSn4G7YUAjWBB_7dlASe56CPsdqceJ5H1cw/edit?usp=sharing", icon: "📝" },
+      { title: "stanely medical college", desc: "", url: "https://docs.google.com/document/d/16eDjesYqdYOgYXQ_tD7ya_3VnSp6LJdw9iDRf3vCbMQ/edit?usp=sharing", icon: "📝" },
+      { title: "SRM-Deemed", desc: "", url: "https://docs.google.com/document/d/1Ay6IjijGF-9Bl4tXCh_mZi0-YoWNVjm5H3Y8sySr8QU/edit?usp=sharing", icon: "📝" },
+      { title: "sri ramchandra medical college", desc: "", url: "https://docs.google.com/document/d/1BSbxOhI4RWoVrPbJql1uoGWNdI-w7Lc9kWHdycfUfAw/edit?usp=sharing", icon: "📝" },
+      { title: "Nandha medical college", desc: "", url: "https://docs.google.com/document/d/1RhhzuzYhEcUqo_st_8hmnSKLPswOMe-OJKEghftyN5U/edit?usp=sharing", icon: "📝" },
+      { title: "madurai medical college", desc: "", url: "https://docs.google.com/document/d/1ymNt9qzydSb0ArXRoBiCmtwBkSiJbmZSu4zOuFDecIo/edit?usp=sharing", icon: "📝" },
+      { title: "KMCH", desc: "", url: "https://docs.google.com/document/d/17TYG-6HQGrse8AlTBjHqJmUC5mj4QqItAlnKUtXVhuk/edit?usp=sharing", icon: "📝" },
+      { title: "kilpauk", desc: "", url: "https://docs.google.com/document/d/16MKoAYSwWYjWFiKDFRrxsz4BvsUN4XI0yycpCatKJi0/edit?usp=sharing", icon: "📝" },
+      { title: "karpagam medical college", desc: "", url: "https://docs.google.com/document/d/15AyJkm_Bsu26zhcCWiYC78ZfgY5Ea00qE_iYEn_kGeo/edit?usp=sharing", icon: "📝" },
+    ];
+
+    const shortFormScripts = [
+      { title: "karpagam cutoff", desc: "", url: "https://docs.google.com/document/d/1nCtZw4tyZ5wtxvgunCUqMhOQj-_bwb1b3n-JlY-poqw/edit?usp=sharing", icon: "🎬" },
+      { title: "paramedical released", desc: "", url: "https://docs.google.com/document/d/1B7Mi25bA80UcPE9cpymXaHQfb0c72JNgRc1uh8BlZc0/edit?usp=sharing", icon: "🎬" },
+      { title: "critical care tech", desc: "", url: "https://docs.google.com/document/d/1W-zMIuKm8U87HjZEdOFJukrZTxz-CjXUihinJWn4VIE/edit?usp=sharing", icon: "🎬" },
+      { title: "college joining process", desc: "", url: "https://docs.google.com/document/d/1uqrpBipjWmU9lzg4u7HsCajbkQWADfL1_b1f3F6FvL0/edit?usp=sharing", icon: "🎬" },
+      { title: "CIT", desc: "", url: "https://docs.google.com/document/d/1spENoj7OIwVGuun92epssX4TqsH_8Uv2mydeIAfUhQw/edit?usp=sharing", icon: "🎬" },
+      { title: "BPT", desc: "", url: "https://docs.google.com/document/d/1zGoQop28f9BKVq-8ih4pU9KkJDa7lyHdlZDyuJ2PhLY/edit?usp=sharing", icon: "🎬" },
+      { title: "Sri Eshwar", desc: "", url: "https://docs.google.com/document/d/1FbkgJTVDIBElTuKW2BrCKp42yUSX1dze6d-8C8jOYOs/edit?usp=sharing", icon: "🎬" },
+      { title: "supplementary counselling", desc: "", url: "https://docs.google.com/document/d/1aeea_pitF_VtJCxZKGoJWpJ1A7SnCIvbyDlygQBcAl0/edit?usp=sharing", icon: "🎬" },
+      { title: "nursing", desc: "", url: "https://docs.google.com/document/d/10ldRUfxi-xJTG_93irxW1gbB79sPGSGWnnVfMPPDwQI/edit?usp=sharing", icon: "🎬" },
+      { title: "South TN", desc: "", url: "https://docs.google.com/document/d/1mfJIK4M83w87q_CnIP-A1igVKmHn5EbwDXQTOshNVpI/edit?usp=sharing", icon: "🎬" },
+    ];
+
+    const voiceOverSamples = [
+      { title: "🚨 JEE Students, Don't Miss This Opportunity!", desc: "Didn't get a seat in IIT, NIT, or IIIT? Don't worry!\n\nAmrita University is accepting B.Tech applications for JEE Main students until June 30. If you're looking for a top private engineering university with excellent academics, placements, and industry-focused education, this is an opportunity you shouldn't miss.\n\n📌 Apply before the deadline.\n👍 Like, Share & Subscribe for the latest engineering admission updates, JEE counselling news, and Amrita University admission alerts.", url: "https://youtube.com/shorts/hQIW2LctZks?si=DnETxUlsdYjpR2_p", icon: "♫", videoId: "hQIW2LctZks" },
+      { title: "Rajalakshmi Engineering College TNEA  Cutoff 2026 | Will You Get a Seat? 🎯", desc: "🎓 Will your TNEA cutoff get you a seat at Rajalakshmi Engineering College? Watch this video to check the branch-wise cutoff and know your admission chances. For FREE engineering admission guidance, contact our counsellors today!\n\nUnlock Your Future with Shree Vari Educational Groups! 🌟\n\nLooking for the best education opportunities in India and abroad? We’ve got you covered! From Medical, Engineering, Law, Pharmacy, and Arts to CA Foundation, NEET, JEE, and Diploma/UG/PG courses, we provide expert guidance for admissions into top colleges.\n\n📌 Our Specialties:\n✅ Free expert counseling\n✅ Admissions to top institutions\n✅ Study options in India & overseas\n\n🎓 Explore a wide range of courses:\nMBBS | BDS | AYUSH | Paramedical | Allied Health Science | BPT | Agriculture | B.Arch and more!", url: "https://youtube.com/shorts/MzwBgVvBh0U?si=0YnGxWcqM50SyzLU", icon: "♫", videoId: "MzwBgVvBh0U" },
+      { title: "St. Joseph’s College of Engineering, Chennai Cutoff 2026", desc: "Check out St. Joseph’s College of Engineering, Chennai 🎓\nKnow the latest cutoff details and your chances of getting admission through TNEA counselling 2026.\n\nLocated near OMR IT hub, this college is known for strong placements and discipline.\n\nDon’t miss your seat opportunity—check your eligibility now!\n\n📞 Free counselling guidance available\n🔔 Follow for more college updates\n\nUnlock Your Future with Shree Vari Educational Groups! 🌟", url: "https://youtube.com/shorts/RHTrsvMVW9U?si=Uv3OzImzTDJgp8RL", icon: "♫", videoId: "RHTrsvMVW9U" },
+      { title: "Sairam Engineering College TNEA Cutoff 2026 | Expected Cutoff, Courses & Admission Guide", desc: "Planning to join Sairam Engineering College through TNEA 2026? Check the expected cutoff marks, branch-wise cutoff, courses offered, admission process, and seat chances to make the right choice.\n\nUnlock Your Future with Shree Vari Educational Groups! 🌟\n\nLooking for the best education opportunities in India and abroad? We’ve got you covered! From Medical, Engineering, Law, Pharmacy, and Arts to CA Foundation, NEET, JEE, and Diploma/UG/PG courses, we provide expert guidance for admissions into top colleges.", url: "https://youtube.com/shorts/AP8Q_yhBmdU?si=RsqfGZQ0tVJHJ1UZ", icon: "♫", videoId: "AP8Q_yhBmdU" },
+      { title: "National Engineering College Cutoff 2026 | TNEA Counselling 2026", desc: "Planning your TNEA 2026 counselling? Check the last year's cutoff for National Engineering College (NEC), Kovilpatti, and find out if your cutoff has a chance of getting a seat.\n\nUnlock Your Future with Shree Vari Educational Groups! 🌟\n\nLooking for the best education opportunities in India and abroad? We’ve got you covered! From Medical, Engineering, Law, Pharmacy, and Arts to CA Foundation, NEET, JEE, and Diploma/UG/PG courses, we provide expert guidance for admissions into top colleges.\n\n📌 Our Specialties:\n✅ Free expert counseling\n✅ Admissions to top institutions\n✅ Study options in India & overseas\n\n🎓 Explore a wide range of courses:\nMBBS | BDS | AYUSH | Paramedical | Allied Health Science | BPT | Agriculture | B.Arch and more!", url: "https://youtube.com/shorts/NhlDj3cjcSQ?si=06GVCjdJvjvW1mvD", icon: "♫", videoId: "NhlDj3cjcSQ" },
+      { title: "Sri Eshwar College of Engineering Review 2026 | Campus, Placements & Student Life 2026", desc: "Discover the complete review of Sri Eshwar College of Engineering, Coimbatore. In this video, we cover campus infrastructure, student life, placements, cultural events, courses offered, TNEA counselling code, and everything you need to know before choosing this college for Engineering Admission 2026.", url: "https://youtube.com/shorts/c3DMsS0aySI?si=5v5p611oPKTyzu3q", icon: "♫", videoId: "c3DMsS0aySI" },
+      { title: "100 seats increase for MBBS 2026 in Tamilnadu", desc: "Tamil Nadu has increased 100 Government MBBS seats! 🎉 Namakkal and Tiruppur Government Medical Colleges now have 150 MBBS seats each after NMC approval. A great opportunity for NEET aspirants. Share this update with your friends! 🩺\n\nUnlock Your Future with Shree Vari Educational Groups! 🌟\n\nLooking for the best education opportunities in India and abroad? We’ve got you covered! From Medical, Engineering, Law, Pharmacy, and Arts to CA Foundation, NEET, JEE, and Diploma/UG/PG courses, we provide expert guidance for admissions into top colleges.\n\n📌 Our Specialties:\n✅ Free expert counseling\n✅ Admissions to top institutions\n✅ Study options in India & overseas\n\n🎓 Explore a wide range of courses:\nMBBS | BDS | AYUSH | Paramedical | Allied Health Science | BPT | Agriculture | B.Arch and more!", url: "https://youtube.com/shorts/63l91hgYNzQ?si=HLCa3aB6EA2V2yu-", icon: "♫", videoId: "63l91hgYNzQ" },
+      { title: "K. Ramakrishnan College of Engineering (KRCE) Cutoff 2026 | TNEA Seat Chances 🎯", desc: "Planning to join K. Ramakrishnan College of Engineering (KRCE), Trichy through TNEA 2026? In this video, check the branch-wise expected cutoff, seat chances, counselling code, and admission details to see if your cutoff is enough. Watch till the end for complete guidance!\n\nUnlock Your Future with Shree Vari Educational Groups! 🌟\n\nLooking for the best education opportunities in India and abroad? We’ve got you covered! From Medical, Engineering, Law, Pharmacy, and Arts to CA Foundation, NEET, JEE, and Diploma/UG/PG courses, we provide expert guidance for admissions into top colleges.", url: "https://youtube.com/shorts/Jg5ZO7DDKec?si=8sVbMELliJFM9VJa", icon: "♫", videoId: "Jg5ZO7DDKec" },
+      { title: "TNEA 2026 General Special Reservation Counselling Update!", desc: "TNEA 2026 General Special Reservation Counselling Update!\nChoice Filling closes on July 16, 2026 at 7:00 PM. Complete your college and branch preferences before the deadline because you won't be able to edit them after submission. Tentative allotment will be released on July 18, 2026.\n\nNeed help with TNEA Choice Filling? Contact the numbers shown in the video and follow us for the latest TNEA counselling updates.", url: "https://youtube.com/shorts/ApaMIFq78_Q?si=fJ4Q-9JY57gC52hn", icon: "♫", videoId: "ApaMIFq78_Q" },
+      { title: "TNEA Tentative vs Provisional Allotment Explained | Don't Make This Mistake! 😱 | TNEA 2026", desc: "Confused between TNEA Tentative Allotment and Provisional Allotment? 🤔\n\nWatch this short video to understand the difference, what to do after Tentative Allotment, and when you'll receive your Provisional Allotment.\n\n💬 Comment \"Allotment\" for complete TNEA counselling guidance. 🎓\n\nUnlock Your Future with Shree Vari Educational Groups! 🌟", url: "https://youtube.com/shorts/f_Hk4738KGs?si=G69NqfDtnQxALwCu", icon: "♫", videoId: "f_Hk4738KGs" },
+      { title: "KGISL Institute of Technology Cutoff 2026 | TNEA Cutoff 2026", desc: "Looking for KGISL Institute of Technology cutoff for TNEA 2026?\n\nIn this video, we explain the expected cutoff marks for every community and help you understand your chances of getting a seat through TNEA counselling.\n\nCollege Code: 2751\n\nIf you need free TNEA counselling or college guidance, contact our counsellors.\n\nFollow our channel for daily college cutoff videos, TNEA updates, and admission guidance.", url: "https://youtube.com/shorts/VUqQTEOz1sM?si=u96JfJq1nMWfeAkW", icon: "♫", videoId: "VUqQTEOz1sM" },
+      { title: "Tamil Nadu Government 7.5% Reservation Explained 2026", desc: "Planning to join MBBS, Engineering, Agriculture, or Law in Tamil Nadu? This video explains the 7.5% Government School Reservation Scheme, including eligibility, benefits, admission process, required documents, and how to apply. Watch till the end for the complete guide!\n\nSubscribe for more updates on College Admissions, TNEA, NEET, Scholarships, and Career Guidance.", url: "https://youtu.be/QqsLyxbU0VA?si=fQ8RxoO1DeH-x78C", icon: "♫", videoId: "QqsLyxbU0VA" },
+    ];
+
+    const portfolioGroups = [
+      { key: 'youtube-video', label: 'YouTube Videos', tag: 'Video', btn: 'View', items: youtubeVideos },
+      { key: 'youtube-short', label: 'YouTube Shorts', tag: 'Short', btn: 'View', items: youtubeShorts },
+      { key: 'long-form', label: 'Long-Form Scripts', tag: 'Long-Form', btn: 'View', emptyDesc: 'Long-form YouTube script covering research, structure and narration.', items: longFormScripts },
+      { key: 'short-form', label: 'Short-Form Scripts', tag: 'Script', btn: 'View', emptyDesc: 'Short-form video script with a hook, key points and call to action.', items: shortFormScripts },
+      { key: 'voice-over', label: 'Voice-Over', tag: 'Voice-Over', btn: 'View', items: voiceOverSamples },
+    ];
+
+    // Edit entries in video-manager.html, then paste the copied code above.
+
+    /* ========================================================= */
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Card builder (reusable)
+    function makeCard(item, tag, btnLabel) {
+      const card = document.createElement('article');
+      card.className = 'card reveal';
+      const media = item.thumb
+        ? `<img loading="lazy" src="${item.thumb}" alt="Thumbnail for ${item.title}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('i.ytimg.com','img.youtube.com');}else{this.style.display='none';}">`
+        : `<div class="doc-thumb" aria-hidden="true">${item.icon || '📄'}</div>`;
+      card.innerHTML = `
+        <div class="card-media">${media}${tag ? `<span class="tag">${tag}</span>` : ''}</div>
+        <div class="card-body">
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+          <a class="btn btn-dark" href="${item.url}" target="_blank" rel="noopener noreferrer">${btnLabel} →</a>
+        </div>`;
+      return card;
+    }
+
+    // Portfolio render with filter
+    function renderPortfolio(filter) {
+      const grid = document.getElementById('portfolio-grid');
+      grid.classList.add('fading');
+      setTimeout(() => {
+        grid.innerHTML = '';
+        portfolioGroups
+          .filter(g => (filter === 'all' || g.key === filter) && g.items.length)
+          .forEach(g => {
+            const block = document.createElement('div');
+            block.className = 'group';
+            block.innerHTML = `<h3 class="group-title">${g.label}</h3><div class="cards"></div>`;
+            const holder = block.querySelector('.cards');
+            g.items.forEach(item => {
+              const thumb = item.videoId ? `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg` : '';
+              holder.appendChild(makeCard({ ...item, thumb, url: item.videoId ? 'https://youtu.be/' + item.videoId : item.url, desc: item.desc || g.emptyDesc || '' }, g.tag, g.btn));
+            });
+            grid.appendChild(block);
+          });
+        grid.classList.remove('fading');
+        observeReveals();
+      }, 180);
+    }
+
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    function observeReveals() {
+      document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+    }
+
+    // Portfolio filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Header state, active nav link, and mobile menu
+    const header = document.querySelector('.site-header');
+    const nav = document.getElementById('nav');
+    const navLinks = [...nav.querySelectorAll('a')];
+    const toggle = document.querySelector('.menu-toggle');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+      let current = '';
+      document.querySelectorAll('section[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 140) current = s.id;
+      });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }, { passive: true });
+
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // Initial render
+    renderPortfolio('all');
+    observeReveals();
+  </script>
+</body>
+</html>
